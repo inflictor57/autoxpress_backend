@@ -40,19 +40,19 @@ public class Payment {
             @NotNull(message = "Amount is required") @Positive(message = "Amount must be more than 0") BigDecimal amount) {
     }
 
-    // One unpaid sale on the Deferred Payments screen
+
     public record DeferredResponse(Integer saleId, String customer, BigDecimal totalAmount,
                                    BigDecimal amountPaid, BigDecimal balance) {
     }
 
-    // One payment line (also used by the receipt in Sale.java)
+
     public record PaymentLine(String paymentDate, BigDecimal amount) {
         static PaymentLine from(PaymentEntity p) {
             return new PaymentLine(p.getPaymentDate().toString(), p.getAmount());
         }
     }
 
-    // Sales that still have a balance
+
     @GetMapping("/api/deferred")
     @Transactional(readOnly = true)
     public List<DeferredResponse> unpaidSales() {

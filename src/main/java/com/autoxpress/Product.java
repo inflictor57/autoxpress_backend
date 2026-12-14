@@ -24,7 +24,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
-/** Products screen: list/search, add, edit, delete. */
 @RestController
 @RequestMapping("/api/products")
 public class Product {
@@ -37,7 +36,6 @@ public class Product {
         this.categories = categories;
     }
 
-    // The data the browser must send when saving a product
     public record ProductRequest(
             @NotNull(message = "Category is required") Integer categoryId,
             @NotBlank(message = "Name is required") String name,
@@ -46,7 +44,6 @@ public class Product {
             @Pattern(regexp = "New|Used", message = "Condition must be New or Used") String itemCondition) {
     }
 
-    // The data we send back for each product (Jackson turns itemCondition into "item_condition", and so on)
     public record ProductResponse(Integer productId, String name, String brand, String itemCondition,
                                   Integer categoryId, String category) {
     }
@@ -89,7 +86,7 @@ public class Product {
             throw new ApiException(404, "Product not found.");
         }
         products.deleteById(id);
-        products.flush(); // run the DELETE now, so "still in use" errors are reported to the browser
+        products.flush();
         return Map.of("message", "Product deleted.");
     }
 

@@ -7,7 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** One row of the "supplier" table: who the shop imports from. */
+
 @Entity
 @Table(name = "supplier")
 public class SupplierEntity {

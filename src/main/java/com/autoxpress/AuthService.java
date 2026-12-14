@@ -16,7 +16,7 @@ public class AuthService {
 
     private final UserRepository users;
 
-    // token -> user. Kept in memory, so the tokens are forgotten when the backend restarts.
+
     private final Map<String, SessionUser> sessions = new ConcurrentHashMap<>();
 
     public AuthService(UserRepository users) {
@@ -26,7 +26,6 @@ public class AuthService {
     public Map<String, Object> login(String username, String password) {
         UserEntity found = users.findByUsername(username).orElse(null);
 
-        // Same message for "no such user" and "wrong password"
         if (found == null || !password.equals(found.getPassword())) {
             throw new ApiException(401, "Wrong username or password.");
         }

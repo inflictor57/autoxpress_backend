@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.autoxpress.repository.CategoryRepository;
 
-/** Product categories (used by the dropdown on the Products page). */
 @RestController
 @RequestMapping("/api/categories")
 public class CategoryController {

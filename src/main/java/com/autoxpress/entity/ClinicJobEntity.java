@@ -12,7 +12,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/** One row of the "clinic_job" table: a tire clinic job. */
 @Entity
 @Table(name = "clinic_job")
 public class ClinicJobEntity {

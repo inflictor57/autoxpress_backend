@@ -21,7 +21,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
-/** Customers screen: individuals and organizations. */
 @RestController
 @RequestMapping("/api/customers")
 public class Customer {

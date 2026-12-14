@@ -7,7 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** One row of the "users" table: a staff member who can log in. */
+
 @Entity
 @Table(name = "users")
 public class UserEntity {

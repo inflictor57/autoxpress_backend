@@ -16,7 +16,6 @@ public interface ClinicJobRepository extends JpaRepository<ClinicJobEntity, Inte
             + "order by j.jobDate desc, j.jobId desc")
     List<ClinicJobEntity> findAllWithDetails();
 
-    // Reports: completed jobs between two dates (inclusive), with their service so we can read the price
     @Query("select j from ClinicJobEntity j join fetch j.service "
             + "where j.status = 'Completed' and j.jobDate >= :firstDay and j.jobDate <= :lastDay")
     List<ClinicJobEntity> findCompletedBetween(@Param("firstDay") LocalDate firstDay, @Param("lastDay") LocalDate lastDay);

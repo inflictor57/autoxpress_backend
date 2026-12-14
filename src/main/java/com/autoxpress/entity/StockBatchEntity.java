@@ -13,7 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/** One row of the "stock_batch" table: one delivery of a product. */
+
 @Entity
 @Table(name = "stock_batch")
 public class StockBatchEntity {

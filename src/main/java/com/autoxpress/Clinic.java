@@ -26,7 +26,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
-/** Tire clinic jobs (replaces the tire clinic book). */
+
 @RestController
 @RequestMapping("/api/clinic-jobs")
 public class Clinic {

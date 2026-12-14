@@ -9,7 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** One row of the "clinic_service" table: the tire clinic's price list. */
 @Entity
 @Table(name = "clinic_service")
 public class ClinicServiceEntity {

@@ -94,10 +94,7 @@ public class Sale {
                 .toList();
     }
 
-    /**
-     * Builds the WHERE part of the query step by step. Only the filters that were sent are added.
-     * Also used by the Reports screen (sales per day).
-     */
+
     public static Specification<SaleBalanceView> filter(LocalDate dateFrom, LocalDate dateTo,
                                                         Integer customerId, String paymentType) {
         return (root, query, cb) -> {

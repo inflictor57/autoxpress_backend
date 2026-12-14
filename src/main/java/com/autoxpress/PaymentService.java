@@ -11,7 +11,6 @@ import com.autoxpress.entity.SaleEntity;
 import com.autoxpress.repository.PaymentRepository;
 import com.autoxpress.repository.SaleRepository;
 
-/** Records an installment payment against a sale, making sure it never exceeds the balance. */
 @Service
 public class PaymentService {
 

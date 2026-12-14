@@ -13,7 +13,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/** One row of the "payment" table: money received against a sale (deposit, installment or full payment). */
 @Entity
 @Table(name = "payment")
 public class PaymentEntity {

@@ -13,7 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/** One row of the "sale" table: the receipt header. Its lines are SaleItemEntity rows. */
+
 @Entity
 @Table(name = "sale")
 public class SaleEntity {

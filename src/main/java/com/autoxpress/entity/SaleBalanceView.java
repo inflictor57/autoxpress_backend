@@ -13,10 +13,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/**
- * Maps the database VIEW "v_sale_balance": every sale with how much has been paid and what is still owed.
- * The balance is calculated by the database, never stored. @Immutable = read only, never inserted or updated.
- */
 @Entity
 @Immutable
 @Table(name = "v_sale_balance")

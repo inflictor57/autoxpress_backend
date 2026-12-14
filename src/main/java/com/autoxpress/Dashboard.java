@@ -19,7 +19,7 @@ import com.autoxpress.repository.SaleRepository;
 @RequestMapping("/api/dashboard")
 public class Dashboard {
 
-    // A product is "low stock" when fewer than this many units are left in total
+
     private static final long LOW_STOCK_LEVEL = 10;
 
     private final SaleRepository sales;

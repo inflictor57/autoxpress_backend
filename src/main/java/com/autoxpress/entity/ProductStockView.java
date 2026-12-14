@@ -7,10 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/**
- * Maps the database VIEW "v_product_stock": the total quantity left per product across all its batches.
- * Read only.
- */
+
 @Entity
 @Immutable
 @Table(name = "v_product_stock")

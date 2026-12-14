@@ -12,7 +12,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/** One row of the "sale_item" table: a line on a receipt (which batch, how many, at what price). */
+
 @Entity
 @Table(name = "sale_item")
 public class SaleItemEntity {

@@ -10,7 +10,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/** One row of the "product" table: the kind of item the shop sells. */
 @Entity
 @Table(name = "product")
 public class ProductEntity {

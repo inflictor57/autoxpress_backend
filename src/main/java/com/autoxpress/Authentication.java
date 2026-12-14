@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 
-/** Login and logout. */
+/** Logging In and logging out. */
 @RestController
 @RequestMapping("/api/auth")
 public class Authentication {

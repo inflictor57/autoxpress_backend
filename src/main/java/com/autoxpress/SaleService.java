@@ -33,9 +33,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
 /**
- * The most important logic in the system: saving a sale.
  * A sale touches several tables (sale, sale_item, stock_batch, payment).
- * @Transactional means ALL of those changes succeed together, or NONE of them are saved.
  */
 @Service
 public class SaleService {
@@ -71,7 +69,6 @@ public class SaleService {
             @NotEmpty(message = "Add at least one item to the sale") List<@Valid SaleItemRequest> items) {
     }
 
-    // What the browser gets back: { "sale_id": 12, "total_amount": 150000.00 }
     public record SaleResult(Integer saleId, BigDecimal totalAmount) {
     }
 
@@ -82,14 +79,12 @@ public class SaleService {
         CustomerEntity customer = customers.findById(request.customerId())
                 .orElseThrow(() -> new ApiException(404, "Customer " + request.customerId() + " was not found."));
 
-        // 1. If the same batch was added twice, combine the quantities
         Map<Integer, Integer> wanted = new LinkedHashMap<>();
         for (SaleItemRequest item : request.items()) {
             wanted.merge(item.batchId(), item.quantity(), Integer::sum);
         }
 
-        // 2. For each batch: lock the row, check there is enough stock, and read the resale price.
-        //    The price comes from the database, never from the browser, so it cannot be tampered with.
+
         Map<Integer, StockBatchEntity> lockedBatches = new LinkedHashMap<>();
         BigDecimal total = BigDecimal.ZERO;
         for (Map.Entry<Integer, Integer> entry : wanted.entrySet()) {

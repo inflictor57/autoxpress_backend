@@ -48,12 +48,12 @@ public class Batch {
             @NotNull(message = "Resale price is required") @PositiveOrZero(message = "Resale price cannot be negative") BigDecimal resalePrice) {
     }
 
-    // Stock Batches table
+
     public record BatchResponse(Integer batchId, String product, String supplier, String dateReceived,
                                 Integer qtyReceived, Integer qtyRemaining, BigDecimal unitCost, BigDecimal resalePrice) {
     }
 
-    // New Sale dropdown
+
     public record AvailableBatchResponse(Integer batchId, String product, BigDecimal resalePrice, Integer qtyRemaining) {
     }
 
@@ -67,7 +67,7 @@ public class Batch {
                 .toList();
     }
 
-    // Batches that still have stock: these fill the dropdown on the New Sale screen
+
     @GetMapping("/available")
     @Transactional(readOnly = true)
     public List<AvailableBatchResponse> available() {
@@ -84,7 +84,6 @@ public class Batch {
                 .orElseThrow(() -> new ApiException(400, "Product not found."));
         SupplierEntity supplier = suppliers.findById(body.supplierId())
                 .orElseThrow(() -> new ApiException(400, "Supplier not found."));
-        // The constructor sets qty_remaining = qty_received for a new batch
         batches.saveAndFlush(new StockBatchEntity(product, supplier, body.dateReceived(),
                 body.qtyReceived(), body.unitCost(), body.resalePrice()));
         return Map.of("message", "Stock batch saved.");

@@ -7,7 +7,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** One row of the "customer" table: an individual or an organization. */
 @Entity
 @Table(name = "customer")
 public class CustomerEntity {

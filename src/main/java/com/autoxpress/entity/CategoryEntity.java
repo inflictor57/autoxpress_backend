@@ -7,7 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** One row of the "category" table (Tires, Brakes, ...). */
+
 @Entity
 @Table(name = "category")
 public class CategoryEntity {

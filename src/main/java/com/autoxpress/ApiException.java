@@ -1,6 +1,5 @@
 package com.autoxpress;
 
-/** Thrown when we want to send the browser an error message with a specific HTTP status. */
 public class ApiException extends RuntimeException {
     private final int status;
 
